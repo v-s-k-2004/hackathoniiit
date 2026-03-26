@@ -1,0 +1,161 @@
+/* Dark Theme Overrides for Main Content specific to User Profile Page */
+.main-content.dark-theme {
+    background-color: #0B1120; /* Very dark navy from mockup */
+    color: #f8fafc;
+}
+
+.topbar.dark-topbar .page-title h1 {
+    color: white;
+}
+.topbar.dark-topbar .page-title p {
+    color: #94a3b8;
+}
+.dark-search input {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+}
+.dark-search input:focus {
+    border-color: #6366f1;
+}
+.dark-btn {
+    color: #cbd5e1;
+}
+
+a.avatar-nav {
+    text-decoration: none;
+}
+
+/* Profile Specific UI Container */
+.profile-container {
+    padding: 0 2.5rem 2.5rem;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-page-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+/* Cards Wrapper */
+.profile-card {
+    background-color: #1E2538; /* Card bg color matching image */
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.profile-avatar-large {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #6366F1;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.profile-name-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 2px;
+}
+.profile-name-info p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.card-title-icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+.card-title-icon .icon {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+.card-title-icon h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Forms */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+.form-group input {
+    background-color: #0F1423; /* Input dark bg */
+    border: 1px solid #2B354D;
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+.form-group input:focus {
+    border-color: #6366f1;
+}
+
+/* Base Buttons */
+.btn-save {
+    background-color: #6366F1; /* Indigo from Image */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.85rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+}
+.btn-save:hover {
+    background-color: #4F46E5;
+}
+
+.btn-update {
+    background-color: #334155; /* Slate muted */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.85rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+}
+.btn-update:hover {
+    background-color: #475569;
+}

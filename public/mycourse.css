@@ -1,0 +1,166 @@
+/* Additional styles specifically for the mycourse Catalog page */
+
+.catalog-container {
+    padding: 0 2.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Filters Scroll Row */
+.filters-scroll {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.filter-pill {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.filter-pill:hover {
+    background: #E2E8F0;
+}
+
+.filter-pill.active {
+    background: #3B82F6;
+    color: white;
+}
+
+/* Grid Layout */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Individual Card */
+.cat-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -2px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Colored Header representing class category art */
+.cat-img {
+    height: 140px;
+    width: 100%;
+    position: relative;
+    padding: 12px;
+}
+
+.cat-emoji {
+    font-size: 1.25rem;
+}
+
+/* Card Information text contents */
+.cat-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.cat-info {
+    margin-bottom: 2rem;
+}
+
+.cat-category {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cat-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.cat-instructor {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.cat-rating {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Footer layout inside the card */
+.cat-footer {
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+}
+
+.cat-footer.right-align {
+    justify-content: flex-end;
+}
+
+/* Progress bar indicators */
+.prog-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 3px;
+    margin-top: 10px;
+}
+
+.prog-bar-fill {
+    height: 100%;
+    background: #3B82F6;
+    border-radius: 3px;
+}
+
+/* Action button for Enrollment */
+button.btn-enroll-primary {
+    padding: 8px 16px;
+    background: #3B82F6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button.btn-enroll-primary:hover {
+    background: #1D4ED8;
+}
+
+/* Responsive Grid adjustment */
+@media (max-width: 1100px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+}

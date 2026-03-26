@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | VSK Institutions</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css"> <!-- Sidebar and topbar shared -->
+    <link rel="stylesheet" href="/certificates.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><b>VSK</b>Institutions</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/home" class="nav-item">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="/mycourse" class="nav-item">
+                    <span class="icon">📚</span> My Courses
+                </a>
+                <a href="/aitutor" class="nav-item">
+                    <span class="icon">🤖</span> AI Tutor
+                </a>
+
+                <a href="/certificates" class="nav-item active">
+                    <span class="icon">🏆</span> Certificates
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
+                    <span class="user-name">Alex Morgan</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="topbar">
+                <div class="page-title">
+                    <h1>VSK Institution Certifications</h1>
+                    <p>Your completed certifications</p>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search courses, topics...">
+                    </div>
+                    <button class="icon-btn">🔔</button>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;">A</a>
+                </div>
+            </header>
+
+            <div class="certs-container">
+                
+                <div class="cert-card">
+                    <div class="check-badge">✅</div>
+                    <div class="cert-content">
+                        <div class="cert-institution">VSK Institution</div>
+                        <h3 class="cert-course-title">Ethical Hacking and Security</h3>
+                        <p class="cert-meta">Course • 100% complete</p>
+                    </div>
+                    <div class="cert-actions">
+                        <button class="action-btn">+ Add to LinkedIn</button>
+                        <button class="action-btn">View certificate</button>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="check-badge">✅</div>
+                    <div class="cert-content">
+                        <div class="cert-institution">VSK Institution</div>
+                        <h3 class="cert-course-title">Social Media Marketing Analytics</h3>
+                        <p class="cert-meta">Course • 100% complete</p>
+                    </div>
+                    <div class="cert-actions">
+                        <button class="action-btn">+ Add to LinkedIn</button>
+                        <button class="action-btn">View certificate</button>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="check-badge">✅</div>
+                    <div class="cert-content">
+                        <div class="cert-institution">VSK Institution</div>
+                        <h3 class="cert-course-title">Robotics and Automation Basics</h3>
+                        <p class="cert-meta">Course • 100% complete</p>
+                    </div>
+                    <div class="cert-actions">
+                        <button class="action-btn">+ Add to LinkedIn</button>
+                        <button class="action-btn">View certificate</button>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="check-badge">✅</div>
+                    <div class="cert-content">
+                        <div class="cert-institution">VSK Institution</div>
+                        <h3 class="cert-course-title">Machine Learning: Classification</h3>
+                        <p class="cert-meta">Course • 100% complete</p>
+                    </div>
+                    <div class="cert-actions">
+                        <button class="action-btn">+ Add to LinkedIn</button>
+                        <button class="action-btn">View certificate</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

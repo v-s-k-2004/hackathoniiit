@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VSK Institutions | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+    <div class="bg-shape bg-circle-tl"></div>
+    <div class="bg-shape bg-circle-tr"></div>
+    <div class="floating-doc"><div class="doc-line"></div><div class="doc-line"></div><div class="doc-line short"></div></div>
+    <div class="floating-squares"><div class="sq-red"></div><div class="sq-yellow"></div></div>
+
+    <main class="container">
+        <section class="hero-section">
+            <p class="welcome-text">Welcome to</p>
+            <h1 class="brand-title">VSK Institutions</h1>
+            <h2 class="brand-subtitle">AI-Powered Learning Platform</h2>
+            <p class="brand-desc">Personalized education that adapts to your pace, goals, and learning style.</p>
+            <div class="badges-grid">
+                <div class="badge badge-blue"><span>🎓</span> 500+ Courses</div>
+                <div class="badge badge-green"><span>✨</span> AI Tutor</div>
+                <div class="badge badge-yellow"><span>📈</span> Track Progress</div>
+                <div class="badge badge-purple"><span>🏆</span> Certificates</div>
+            </div>
+        </section>
+
+        <section class="login-section">
+            <div class="login-card">
+                <div class="brand-logo-container">
+                    <div class="logo-box">VSK</div>
+                    <span class="logo-text">Institutions</span>
+                </div>
+                <h3 class="card-title">Welcome Back 👋</h3>
+                <p class="card-subtitle">Sign in to your VSK account to continue</p>
+
+                <% if (error) { %>
+                    <div style="background:#fee2e2;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px;">⚠️ <%= error %></div>
+                <% } %>
+                <% if (success) { %>
+                    <div style="background:#dcfce7;color:#16a34a;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px;">✅ <%= success %></div>
+                <% } %>
+
+                <form action="/login" method="POST" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="student@vskinstitutions.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-header">
+                            <label for="password">Password</label>
+                        </div>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+
+                <div class="divider"><span>or</span></div>
+                <p class="register-text">Don't have an account? <a href="/register" class="register-link">Register here</a></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

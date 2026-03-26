@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor | VSK Institutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/aitutor.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2><b>VSK</b>Institutions</h2></div>
+            <nav class="sidebar-nav">
+                <a href="/home" class="nav-item"><span class="icon">📊</span> Dashboard</a>
+                <a href="/mycourse" class="nav-item"><span class="icon">📚</span> My Courses</a>
+                <a href="/aitutor" class="nav-item active"><span class="icon">🤖</span> AI Tutor</a>
+                <a href="/certificates" class="nav-item"><span class="icon">🏆</span> Certificates</a>
+                <a href="/settings" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
+                    <span class="user-name"><%= user.firstName %> <%= user.lastName %></span>
+                </div>
+                <a href="/logout" style="display:block;text-align:center;margin-top:8px;font-size:13px;color:#94a3b8;text-decoration:none;">Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-title">
+                    <h1>AI Tutor</h1>
+                    <p>Your personal AI learning assistant — available 24/7</p>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search courses, topics...">
+                    </div>
+                    <button class="icon-btn">🔔</button>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;"><%= user.firstName.charAt(0).toUpperCase() %></a>
+                </div>
+            </header>
+
+            <div class="tutor-container">
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <h3>🤖 NeuralPath AI Tutor</h3>
+                            <p>Powered by Claude AI • Ready to help <%= user.firstName %></p>
+                        </div>
+                        <div class="status-dot"></div>
+                    </div>
+
+                    <div class="chat-body" id="chatBody">
+                        <div class="chat-message ai-msg">
+                            👋 Hi <strong><%= user.firstName %></strong>! I'm NeuralPath, your personal AI tutor at VSK Institutions.<br><br>
+                            I'm here to help you understand any topic — from Machine Learning to Data Structures. What would you like to learn today?
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask anything about your course..." onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button class="btn-send" onclick="sendMessage()">Send &rarr;</button>
+                    </div>
+                </div>
+
+                <div class="tutor-sidebar">
+                    <div class="widget">
+                        <h4 class="widget-title">Suggestion as</h4>
+                        <p class="widget-label">Click to ask</p>
+                        <div class="quick-topics">
+                            <button class="topic-btn" onclick="askTopic('how much dsa is needed for placemant')">how much dsa is needed for placemant <span class="arrow">›</span></button>
+                            <button class="topic-btn" onclick="askTopic('topics to learn in mern stack')">topics to learn in mern stack <span class="arrow">›</span></button>
+                            <button class="topic-btn" onclick="askTopic('topics to learn for appitude')">topics to learn for appitude <span class="arrow">›</span></button>
+                            <button class="topic-btn" onclick="askTopic('how much time is needed to complete dsa')">how much time is needed to complete dsa <span class="arrow">›</span></button>
+                            <button class="topic-btn" onclick="askTopic('how to become aiml engineer')">how to become aiml engineer <span class="arrow">›</span></button>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h4 class="widget-title">Your Progress</h4>
+                        <p class="widget-subtitle">ML Fundamentals</p>
+                        <div class="prog-bar-container-ai"><div class="prog-bar-fill-ai" style="width:68%;"></div></div>
+                        <div class="prog-stats"><span>15 / 22 modules complete</span><span class="perc">68%</span></div>
+                        <button class="btn-continue">Continue Learning &rarr;</button>
+                    </div>
+
+                    <div class="widget">
+                        <button onclick="clearChat()" style="width:100%;padding:10px;background:#fee2e2;color:#dc2626;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;">🗑️ Clear Chat</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let chatHistory = [];
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const body = document.getElementById('chatBody');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+
+            body.innerHTML += `<div class="chat-message user-msg">${msg}</div>`;
+            const typingId = 'typing_' + Date.now();
+            body.innerHTML += `<div class="chat-message ai-msg" id="${typingId}">⏳ Thinking...</div>`;
+            body.scrollTop = body.scrollHeight;
+
+            chatHistory.push({ role: 'user', content: msg });
+
+            try {
+                const res = await fetch('/ai/chat', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ message: msg, history: chatHistory.slice(-10) })
+                });
+                const data = await res.json();
+                const el = document.getElementById(typingId);
+                el.innerHTML = data.reply.replace(/\n/g, '<br>');
+                chatHistory.push({ role: 'assistant', content: data.reply });
+            } catch(e) {
+                document.getElementById(typingId).textContent = '⚠️ Error connecting to AI. Please try again.';
+            }
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function askTopic(topic) {
+            document.getElementById('chatInput').value = topic;
+            sendMessage();
+        }
+
+        function clearChat() {
+            chatHistory = [];
+            document.getElementById('chatBody').innerHTML = `<div class="chat-message ai-msg">Chat cleared! Hi again <strong><%= user.firstName %></strong> 👋 What would you like to learn?</div>`;
+        }
+    </script>
+</body>
+</html>

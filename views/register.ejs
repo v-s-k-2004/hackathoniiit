@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VSK Institutions | Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/register.css">
+</head>
+<body>
+    <div class="bg-shape bg-circle-tl"></div>
+    <div class="bg-shape bg-circle-tr"></div>
+    <div class="floating-doc"><div class="doc-line"></div><div class="doc-line"></div><div class="doc-line short"></div></div>
+    <div class="floating-squares"><div class="sq-red"></div><div class="sq-yellow"></div></div>
+
+    <main class="container">
+        <section class="hero-section">
+            <p class="welcome-text">Join the community</p>
+            <h1 class="brand-title">VSK Institutions</h1>
+            <h2 class="brand-subtitle">AI-Powered Learning Platform</h2>
+            <p class="brand-desc">Create your free account and get access to 500+ courses, a personal AI tutor, and a supportive learning community.</p>
+            <div class="badges-grid">
+                <div class="badge badge-blue"><span>🎓</span> 500+ Courses</div>
+                <div class="badge badge-green"><span>✨</span> AI Tutor</div>
+                <div class="badge badge-yellow"><span>📈</span> Track Progress</div>
+                <div class="badge badge-purple"><span>🏆</span> Certificates</div>
+            </div>
+        </section>
+
+        <section class="register-section">
+            <div class="register-card">
+                <div class="card-header">
+                    <div class="logo-box">VSK<span class="logo-text">Institutions</span></div>
+                    <div class="header-text"><h3>Create Account</h3><p>VSK Institutions — it's free!</p></div>
+                </div>
+
+                <div class="form-container">
+                    <h3 class="card-title">Create Your Account 🎓</h3>
+                    <p class="card-subtitle">Join VSK Institutions and start your personalised learning journey</p>
+
+                    <% if (error) { %>
+                        <div style="background:#fee2e2;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px;">⚠️ <%= error %></div>
+                    <% } %>
+
+                    <form action="/register" method="POST" class="auth-form">
+                        <div class="form-group">
+                            <label>I am a</label>
+                            <div class="role-selection">
+                                <label class="role-card selected-role">
+                                    <input type="radio" name="role" value="student" checked onchange="updateRoleSelection(this)">
+                                    <span class="emoji">👨‍🎓</span><span>Student</span>
+                                </label>
+                                <label class="role-card">
+                                    <input type="radio" name="role" value="teacher" onchange="updateRoleSelection(this)">
+                                    <span class="emoji">👩‍🏫</span><span>Teacher / Faculty</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <div class="input-with-icon">
+                                    <span class="icon">👤</span>
+                                    <input type="text" id="firstName" name="firstName" placeholder="Arjun" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <div class="input-with-icon">
+                                    <span class="icon">👤</span>
+                                    <input type="text" id="lastName" name="lastName" placeholder="Kumar" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentId">Student ID <span class="optional">(optional)</span></label>
+                                <div class="input-with-icon">
+                                    <span class="icon">🪪</span>
+                                    <input type="text" id="studentId" name="studentId" placeholder="VSK-00001">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" name="department" required>
+                                    <option value="" disabled selected>Select department</option>
+                                    <option value="cs">Computer Science</option>
+                                    <option value="it">Information Technology</option>
+                                    <option value="ee">Electrical Engineering</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <div class="input-with-icon">
+                                <span class="icon">✉️</span>
+                                <input type="email" id="email" name="email" placeholder="student@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="password-wrapper">
+                                <span class="icon">🔒</span>
+                                <input type="password" id="password" name="password" placeholder="Create a strong password" required oninput="checkStrength(this.value)">
+                                <button type="button" class="btn-show" tabindex="-1">Show</button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="bar1"></div>
+                                <div class="strength-bar" id="bar2"></div>
+                                <div class="strength-bar" id="bar3"></div>
+                            </div>
+                            <p class="strength-hint" id="strengthHint">Enter a password to see strength</p>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">I agree to VSK Institutions' <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Create My Account &rarr;</button>
+                    </form>
+
+                    <p class="login-text">Already have an account? <a href="/login" class="login-link">Sign in here</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function updateRoleSelection(el) {
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected-role'));
+            if (el.checked) el.closest('.role-card').classList.add('selected-role');
+        }
+
+        document.querySelector('.btn-show').addEventListener('click', function() {
+            const p = document.getElementById('password');
+            p.type = p.type === 'password' ? 'text' : 'password';
+            this.textContent = p.type === 'password' ? 'Show' : 'Hide';
+        });
+
+        function checkStrength(val) {
+            const bars = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
+            const hint = document.getElementById('strengthHint');
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const colors = ['#ef4444','#f59e0b','#22c55e'];
+            const labels = ['Weak','Medium','Strong'];
+            bars.forEach((b, i) => { b.style.background = i < score ? colors[score-1] : '#e2e8f0'; });
+            hint.textContent = val ? labels[score-1] || 'Weak' : 'Enter a password to see strength';
+        }
+    </script>
+</body>
+</html>

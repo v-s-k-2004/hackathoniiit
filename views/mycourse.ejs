@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog | VSK Institutions</title>
+    <!-- Modern Font matching Mock -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css"> <!-- Reuse sidebar/topbar CSS -->
+    <link rel="stylesheet" href="/mycourse.css"> <!-- New catalog CSS -->
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><b>VSK</b>Institutions</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/home" class="nav-item">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="/mycourse" class="nav-item active">
+                    <span class="icon">📚</span> My Courses
+                </a>
+                <a href="/aitutor" class="nav-item">
+                    <span class="icon">🤖</span> AI Tutor
+                </a>
+
+
+                <a href="/certificates" class="nav-item">
+                    <span class="icon">🏆</span> Certificates
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
+                    <span class="user-name"<%= user.firstName %> <%= user.lastName %></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="topbar">
+                <div class="page-title">
+                    <h1>Course Catalog</h1>
+                    <p>Browse 500+ courses across all subjects</p>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search courses, topics...">
+                    </div>
+                    <button class="icon-btn">🔔</button>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;">A</a>
+                </div>
+            </header>
+
+            <div class="catalog-container">
+                <!-- Filters -->
+                <div class="filters-scroll">
+                    <button class="filter-pill active">All</button>
+                    <button class="filter-pill">Computer Science</button>
+                    <button class="filter-pill">Mathematics</button>
+                    <button class="filter-pill">Science</button>
+                    <button class="filter-pill">Languages</button>
+                    <button class="filter-pill">Arts</button>
+                </div>
+
+                <!-- Courses Grid -->
+                <div class="catalog-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="cat-card">
+                        <div class="cat-img" style="background-color: #3b82f6;">
+                            <span class="cat-emoji">⭐</span>
+                        </div>
+                        <div class="cat-body">
+                            <div class="cat-info">
+                                <p class="cat-category">Computer Science</p>
+                                <h3 class="cat-title">Machine Learning A-Z</h3>
+                                <p class="cat-instructor">👨‍🏫 Dr. Sarah Chen</p>
+                                <p class="cat-rating">⭐ 4.8 (2,341)</p>
+                            </div>
+                            <div class="cat-footer">
+                                <div class="prog-bar-container"><div class="prog-bar-fill" style="width: 70%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="cat-card">
+                        <div class="cat-img" style="background-color: #22c55e;">
+                            <span class="cat-emoji">🔥</span>
+                        </div>
+                        <div class="cat-body">
+                            <div class="cat-info">
+                                <p class="cat-category">Web Development</p>
+                                <h3 class="cat-title">React & Node.js Full Stack</h3>
+                                <p class="cat-instructor">👨‍🏫 Prof. James Wilson</p>
+                                <p class="cat-rating">⭐ 4.9 (5,120)</p>
+                            </div>
+                            <div class="cat-footer right-align">
+                                <button class="btn-enroll-primary">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="cat-card">
+                        <div class="cat-img" style="background-color: #8b5cf6;">
+                            <span class="cat-emoji">📚</span>
+                        </div>
+                        <div class="cat-body">
+                            <div class="cat-info">
+                                <p class="cat-category">CS Fundamentals</p>
+                                <h3 class="cat-title">Data Structures</h3>
+                                <p class="cat-instructor">👨‍🏫 Dr. Raj Patel</p>
+                                <p class="cat-rating">⭐ 4.7 (3,890)</p>
+                            </div>
+                            <div class="cat-footer">
+                                <div class="prog-bar-container"><div class="prog-bar-fill" style="width: 90%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="cat-card">
+                        <div class="cat-img" style="background-color: #f97316;">
+                            <span class="cat-emoji">🧮</span>
+                        </div>
+                        <div class="cat-body">
+                            <div class="cat-info">
+                                <p class="cat-category">Mathematics</p>
+                                <h3 class="cat-title">Statistics for ML</h3>
+                                <p class="cat-instructor">👩‍🏫 Prof. Lisa Wong</p>
+                                <p class="cat-rating">⭐ 4.6 (1,234)</p>
+                            </div>
+                            <div class="cat-footer">
+                                <div class="prog-bar-container"><div class="prog-bar-fill" style="width: 30%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="cat-card">
+                        <div class="cat-img" style="background-color: #a855f7;">
+                            <span class="cat-emoji">⭐</span>
+                        </div>
+                        <div class="cat-body">
+                            <div class="cat-info">
+                                <p class="cat-category">Computer Science</p>
+                                <h3 class="cat-title">Python Programming</h3>
+                                <p class="cat-instructor">👩‍🏫 Dr. Ana Gutierrez</p>
+                                <p class="cat-rating">⭐ 4.8 (8,901)</p>
+                            </div>
+                            <div class="cat-footer right-align">
+                                <button class="btn-enroll-primary">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="cat-card">
+                        <div class="cat-img" style="background-color: #ec4899;">
+                            <span class="cat-emoji">🔥</span>
+                        </div>
+                        <div class="cat-body">
+                            <div class="cat-info">
+                                <p class="cat-category">Design</p>
+                                <h3 class="cat-title">UI/UX Design</h3>
+                                <p class="cat-instructor">👨‍🏫 Prof. Mark Taylor</p>
+                                <p class="cat-rating">⭐ 4.7 (2,567)</p>
+                            </div>
+                            <div class="cat-footer right-align">
+                                <button class="btn-enroll-primary">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

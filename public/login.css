@@ -1,0 +1,397 @@
+/* Base styles & body grid background */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #FAFAFB;
+    /* Creating the subtle dot grid background shown in the design */
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 50px 50px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #1e293b;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------------------------------
+   Abstract Background Decorators 
+--------------------------------- */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.bg-circle-tl {
+    width: 650px;
+    height: 650px;
+    background: #EFF6FF;
+    top: -250px;
+    left: -250px;
+}
+
+.bg-circle-tr {
+    width: 500px;
+    height: 500px;
+    background: #FCFDE0;
+    top: -150px;
+    right: -150px;
+    opacity: 0.8;
+}
+
+/* Floating Doc Icon top right */
+.floating-doc {
+    position: absolute;
+    top: 60px;
+    right: 70px;
+    width: 50px;
+    height: 70px;
+    background: white;
+    border: 5px solid #60A5FA;
+    border-radius: 4px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 0;
+}
+.doc-line {
+    height: 3px;
+    background: #E2E8F0;
+    border-radius: 2px;
+    width: 100%;
+}
+.doc-line.short {
+    width: 60%;
+}
+
+/* Floating Red/Yellow squares bottom left */
+.floating-squares {
+    position: absolute;
+    bottom: 0; 
+    left: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.sq-red {
+    width: 12px;
+    height: 35px;
+    background: #FECACA;
+}
+.sq-yellow {
+    width: 12px;
+    height: 25px;
+    background: #FEF08A;
+}
+
+/* ---------------------------------
+   Main Layout Container 
+--------------------------------- */
+.container {
+    display: flex;
+    max-width: 1100px;
+    width: 100%;
+    gap: 70px;
+    z-index: 2;
+    padding: 2rem;
+    align-items: center;
+}
+
+/* ---------------------------------
+   Left Hero Info 
+--------------------------------- */
+.hero-section {
+    flex: 1;
+}
+
+.welcome-text {
+    color: #64748b;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.brand-title {
+    color: #2563EB;
+    font-size: 3.5rem;
+    font-weight: 700;
+    Letter-spacing: -0.5px;
+    margin: 5px 0;
+}
+
+.brand-subtitle {
+    color: #334155;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.brand-desc {
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 85%;
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 1rem 1.5rem;
+}
+
+.badge {
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-blue { background: #E0E7FF; color: #1E40AF; }
+.badge-green { background: #DCFCE7; color: #166534; }
+.badge-yellow { background: #FEF08A; color: #854D0E; }
+.badge-purple { background: #F3E8FF; color: #6B21A8; }
+
+/* ---------------------------------
+   Right Login Card 
+--------------------------------- */
+.login-section {
+    flex: 0 0 460px;
+}
+
+.login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2.5rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 0 10px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+    margin-top: -3.5rem; /* Pulled up to overlap slightly if we wanted, but sticking to design alignment */
+    transform: translateY(1rem);
+}
+
+.logo-box {
+    background: #2563EB;
+    color: white;
+    font-weight: 700;
+    font-size: 1.35rem;
+    padding: 12px 28px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+/* The tiny circle inside the logo box from the design */
+.logo-box::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 10px;
+    height: 10px;
+    background: #93C5FD;
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+.logo-text {
+    font-size: 0.75rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.card-title {
+    font-size: 1.6rem;
+    color: #0f172a;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------------------------------
+   Forms & Inputs 
+--------------------------------- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.password-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.password-header label { margin-bottom: 0; }
+
+.forgot-link {
+    color: #2563EB;
+    font-size: 0.8rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.form-group input {
+    padding: 0.85rem 1rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    color: #1e293b;
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-primary {
+    background: #2563EB;
+    color: white;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+}
+
+/* ---------------------------------
+   Dividers & Google Auth 
+--------------------------------- */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.divider span {
+    padding: 0 10px;
+}
+
+.btn-google {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.85rem;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    color: #334155;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-google:hover {
+    background: #F8FAFC;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.register-link {
+    color: #2563EB;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        padding-top: 4rem;
+    }
+    .hero-section {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .brand-desc {
+        max-width: 100%;
+    }
+    .badges-grid {
+        justify-content: center;
+    }
+    .login-section {
+        width: 100%;
+        max-width: 460px;
+        flex: auto;
+    }
+}

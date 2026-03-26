@@ -1,0 +1,125 @@
+/* Container */
+.certs-container {
+    padding: 0 2.5rem 2.5rem;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Animations matching provided code */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Base Card structure */
+.cert-card {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    animation: fadeIn 0.5s ease-out forwards;
+    transition: all 0.3s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    border-color: #10b98130;
+}
+
+/* Adds Staggering Effect like original code */
+.cert-card:nth-child(1) { animation-delay: 0.1s; opacity: 0; }
+.cert-card:nth-child(2) { animation-delay: 0.2s; opacity: 0; }
+.cert-card:nth-child(3) { animation-delay: 0.3s; opacity: 0; }
+.cert-card:nth-child(4) { animation-delay: 0.4s; opacity: 0; }
+
+/* Checklist Badge */
+.check-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #10b981; /* Accent color green requested */
+    flex-shrink: 0;
+    font-size: 1.25rem;
+    color: white;
+}
+
+/* Content Area */
+.cert-content {
+    flex: 1;
+}
+
+.cert-institution {
+    font-size: 0.8125rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.cert-course-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #111827;
+    line-height: 1.4;
+    margin: 0 0 0.5rem 0;
+}
+
+.cert-meta {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Layout Button Actions */
+.cert-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.action-btn {
+    color: #3b82f6; /* Primary blue */
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.action-btn:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Responsive adjustment mirroring original input */
+@media (max-width: 768px) {
+    .cert-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+    
+    .cert-actions {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+        width: 100%;
+        border-top: 1px solid #F1F5F9;
+        padding-top: 1rem;
+    }
+}

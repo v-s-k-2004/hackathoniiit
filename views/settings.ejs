@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | VSK Institutions</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css"> <!-- Sidebar and topbar shared -->
+    <link rel="stylesheet" href="/settings.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><b>VSK</b>Institutions</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/home" class="nav-item">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="/mycourse" class="nav-item">
+                    <span class="icon">📚</span> My Courses
+                </a>
+                <a href="/aitutor" class="nav-item">
+                    <span class="icon">🤖</span> AI Tutor
+                </a>
+
+                <a href="/certificates" class="nav-item">
+                    <span class="icon">🏆</span> Certificates
+                </a>
+                <a href="/settings" class="nav-item active">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
+                    <span class="user-name">Venkata Sai Kumar</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content bg-gray-50">
+            <!-- Header Bar -->
+            <header class="topbar bg-white border-bottom">
+                <div class="page-title">
+                    <h1>Account Settings</h1>
+                    <p>Manage your account preferences</p>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search courses, topics...">
+                    </div>
+                    <button class="icon-btn">🔔</button>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;">A</a>
+                </div>
+            </header>
+
+            <div class="settings-container">
+                
+                <!-- Account Section -->
+                <div class="settings-section form-card">
+                    <h2 class="section-title">Account</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" value="Venkata Sai Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" placeholder="student@vskinstitutions.edu" value="student@vskinstitutions.edu">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Timezone</label>
+                            <select class="form-input">
+                                <option>Asia/Kolkata (IST)</option>
+                                <option>UTC</option>
+                                <option>America/New_York (EST)</option>
+                                <option>Europe/London (GMT)</option>
+                                <option>Asia/Singapore (SGT)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Language</label>
+                            <select class="form-input">
+                                <option>English</option>
+                                <option>हिंदी (Hindi)</option>
+                                <option>తెలుగు (Telugu)</option>
+                                <option>தமிழ் (Tamil)</option>
+                                <option>ಕನ್ನಡ (Kannada)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="primary-btn mt-4">Save Changes</button>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Verify My ID Section -->
+                <div class="settings-section plain-section">
+                    <h2 class="section-title">Verify My ID</h2>
+                    <p class="description-text">Your name, <span class="font-semibold">Venkata Sai Kumar</span>, is verified. This is the name that will appear on your certificates.</p>
+                    <a href="#" class="text-link">ID Verification support page</a>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Password Section -->
+                <div class="settings-section form-card">
+                    <h2 class="section-title">Password</h2>
+                    <div class="form-col-small">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-input" placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" placeholder="Enter new password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Retype Password</label>
+                            <input type="password" class="form-input" placeholder="Retype new password">
+                        </div>
+                    </div>
+                    <button class="primary-btn mt-4">Change Password</button>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Two Factor Authentication Section -->
+                <div class="settings-section form-card">
+                    <h2 class="section-title">Two Factor Authentication (BETA)</h2>
+                    <p class="description-text">Add an extra layer of security to your account. You'll be asked to enter a code from your phone in addition to your password when you sign in.</p>
+                    <button class="primary-btn">Enable Two-Factor Authentication</button>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Connected Devices Section -->
+                <div class="settings-section form-card">
+                    <h2 class="section-title">Connected Devices</h2>
+                    <p class="description-text">You can be logged in from multiple devices at the same time. If you'd like to log out from all other devices, click the button below.</p>
+                    <button class="secondary-btn">Log Out From All Devices</button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>
