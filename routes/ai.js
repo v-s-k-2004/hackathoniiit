@@ -2,48 +2,61 @@ const express = require("express");
 const router = express.Router();
 const { isLoggedIn } = require("../util/auth-middleware");
 
-// ─── POST /ai/chat ─────────────────────────────────────────────────────────────
 router.post("/chat", isLoggedIn, async (req, res) => {
     try {
         const { message, history } = req.body;
         const user = req.user;
 
-        const systemPrompt = `You are NeuralPath, the AI Tutor for VSK Institutions — an EdTech platform. 
-You are helping ${user.firstName} ${user.lastName}, a student at VSK Institutions.
-You are warm, encouraging, and educational. You explain concepts clearly with examples.
-You focus on: Computer Science, Machine Learning, Web Development, Data Structures, and general academics.
-Always greet the student by their first name when starting a conversation.
-Keep responses concise but thorough. Use emojis sparingly to be friendly.`;
+        const GROQ_KEY = process.env.GROQ_API_KEY;
 
-        // Build messages array with history
-        const messages = [];
+        console.log("Groq Key loaded:", !!GROQ_KEY);
+        console.log("User message:", message);
+
+        if (!GROQ_KEY) {
+            return res.json({ success: false, reply: "❌ GROQ_API_KEY missing in .env file!" });
+        }
+
+        const systemText = `You are NeuralPath, the AI Tutor for VSK Institutions — an EdTech platform.
+You are helping ${user.firstName} ${user.lastName}, a student at VSK Institutions.
+You are warm, encouraging, and educational. Explain concepts clearly with examples.
+Focus on: Computer Science, Machine Learning, Web Development, Data Structures, and academics.
+Keep responses helpful and concise.`;
+
+        // Build messages array from history
+        const messages = [{ role: "system", content: systemText }];
         if (history && Array.isArray(history)) {
-            history.forEach(h => messages.push(h));
+            history.forEach(h => messages.push({ role: h.role === "assistant" ? "assistant" : "user", content: h.content }));
         }
         messages.push({ role: "user", content: message });
 
-        const response = await fetch("https://api.anthropic.com/v1/messages", {
+        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "x-api-key": process.env.ANTHROPIC_API_KEY,
-                "anthropic-version": "2023-06-01"
+                "Authorization": `Bearer ${GROQ_KEY}`
             },
             body: JSON.stringify({
-                model: "claude-sonnet-4-20250514",
+                model: "llama-3.3-70b-versatile",
+                messages,
                 max_tokens: 1024,
-                system: systemPrompt,
-                messages
+                temperature: 0.7
             })
         });
 
         const data = await response.json();
-        const reply = data.content?.[0]?.text || "Sorry, I could not process that. Please try again.";
+        console.log("Groq response status:", response.status);
 
+        if (!response.ok) {
+            console.error("Groq API error:", JSON.stringify(data));
+            return res.json({ success: false, reply: "AI error: " + (data.error?.message || "Unknown error") });
+        }
+
+        const reply = data.choices?.[0]?.message?.content || "Sorry, no response generated.";
         res.json({ success: true, reply });
+
     } catch (err) {
-        console.error("AI chat error:", err);
-        res.json({ success: false, reply: "AI Tutor is temporarily unavailable. Please try again." });
+        console.error("AI chat error:", err.message);
+        res.json({ success: false, reply: "Server error: " + err.message });
     }
 });
 

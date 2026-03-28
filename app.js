@@ -23,7 +23,7 @@ app.use("/ai", aiRoutes);
 // ─── Page Routes ──────────────────────────────────────────────────────────────
 app.get("/", (req, res) => res.redirect("/login"));
 
-app.get("/login",    isGuest,    (req, res) => res.render("login",    { error: null, success: null }));
+app.get("/login",    isGuest,    (req, res) => res.render("login",    { error: null, success: null, email: '' }));
 app.get("/register", isGuest,    (req, res) => res.render("register", { error: null, success: null }));
 
 app.get("/home",        isLoggedIn, (req, res) => res.render("home",        { user: req.user }));

@@ -1,66 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VSK Institutions | Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/login.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VSK Institutions Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/login.css">
 </head>
 <body>
-    <div class="bg-shape bg-circle-tl"></div>
-    <div class="bg-shape bg-circle-tr"></div>
-    <div class="floating-doc"><div class="doc-line"></div><div class="doc-line"></div><div class="doc-line short"></div></div>
-    <div class="floating-squares"><div class="sq-red"></div><div class="sq-yellow"></div></div>
 
-    <main class="container">
-        <section class="hero-section">
-            <p class="welcome-text">Welcome to</p>
-            <h1 class="brand-title">VSK Institutions</h1>
-            <h2 class="brand-subtitle">AI-Powered Learning Platform</h2>
-            <p class="brand-desc">Personalized education that adapts to your pace, goals, and learning style.</p>
-            <div class="badges-grid">
-                <div class="badge badge-blue"><span>🎓</span> 500+ Courses</div>
-                <div class="badge badge-green"><span>✨</span> AI Tutor</div>
-                <div class="badge badge-yellow"><span>📈</span> Track Progress</div>
-                <div class="badge badge-purple"><span>🏆</span> Certificates</div>
-            </div>
-        </section>
+<div class="scene" id="scene">
 
-        <section class="login-section">
-            <div class="login-card">
-                <div class="brand-logo-container">
-                    <div class="logo-box">VSK</div>
-                    <span class="logo-text">Institutions</span>
-                </div>
-                <h3 class="card-title">Welcome Back 👋</h3>
-                <p class="card-subtitle">Sign in to your VSK account to continue</p>
+  <!-- Parallax Orbs -->
+  <div class="orb orb-1" data-depth="0.04"></div>
+  <div class="orb orb-2" data-depth="0.07"></div>
+  <div class="orb orb-3" data-depth="0.05"></div>
+  <div class="orb orb-4" data-depth="0.09"></div>
 
-                <% if (error) { %>
-                    <div style="background:#fee2e2;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px;">⚠️ <%= error %></div>
-                <% } %>
-                <% if (success) { %>
-                    <div style="background:#dcfce7;color:#16a34a;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px;">✅ <%= success %></div>
-                <% } %>
+  <!-- Grid Texture -->
+  <div class="grid-lines"></div>
 
-                <form action="/login" method="POST" class="auth-form">
-                    <div class="form-group">
-                        <label for="email">Email address</label>
-                        <input type="email" id="email" name="email" placeholder="student@vskinstitutions.edu" required>
-                    </div>
-                    <div class="form-group">
-                        <div class="password-header">
-                            <label for="password">Password</label>
-                        </div>
-                        <input type="password" id="password" name="password" placeholder="••••••••" required>
-                    </div>
-                    <button type="submit" class="btn-primary">Sign In</button>
-                </form>
+  <!-- LEFT PANEL -->
+  <div class="left">
 
-                <div class="divider"><span>or</span></div>
-                <p class="register-text">Don't have an account? <a href="/register" class="register-link">Register here</a></p>
-            </div>
-        </section>
-    </main>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="white" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="12 2 2 7 12 12 22 7 12 2"></polyline>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <span class="brand-name">VSK Institutions</span>
+    </div>
+
+    <div class="tagline-block">
+      <h1>Learn.<br><em>Grow.</em><br>Lead.</h1>
+      <p>A trusted platform for students and faculty to access resources,
+         track progress, and collaborate seamlessly.</p>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-card-dot"></div>
+        <span><strong>Secure</strong> &mdash; End-to-end encrypted sessions</span>
+      </div>
+      <div class="info-card">
+        <div class="info-card-dot"></div>
+        <span><strong>Always on</strong> &mdash; 99.9% uptime guarantee</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+
+    <div class="form-card">
+
+      <div class="form-header">
+        <h2>Welcome back</h2>
+        <p>Sign in to continue to your dashboard</p>
+      </div>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST">
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@vsk.edu.in"
+              value="<%= typeof email !== 'undefined' ? email : '' %>"
+              autocomplete="email"
+              required
+            >
+            <div class="input-line"></div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <div class="input-line"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="signInBtn">
+          <span>Sign In &rarr;</span>
+        </button>
+
+        <p class="register-text">
+          Don't have an account? <a href="/register">Register here</a>
+        </p>
+
+      </form>
+    </div>
+
+    <span class="corner-mark">VSK &copy; 2026</span>
+
+  </div>
+
+</div>
+
+<script>
+  /* Parallax */
+  var scene = document.getElementById('scene');
+  var orbs  = document.querySelectorAll('.orb[data-depth]');
+  var mouseX = window.innerWidth  / 2, mouseY = window.innerHeight / 2;
+  var curX   = mouseX, curY = mouseY;
+
+  scene.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX; mouseY = e.clientY;
+  });
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  (function tick() {
+    curX = lerp(curX, mouseX, 0.06);
+    curY = lerp(curY, mouseY, 0.06);
+    var dx = curX - window.innerWidth  / 2;
+    var dy = curY - window.innerHeight / 2;
+    orbs.forEach(function(orb) {
+      var d = parseFloat(orb.getAttribute('data-depth'));
+      orb.style.transform = 'translate(' + (dx * d) + 'px,' + (dy * d) + 'px)';
+    });
+    requestAnimationFrame(tick);
+  })();
+
+  /* Ripple */
+  var btn = document.getElementById('signInBtn');
+  btn && btn.addEventListener('click', function(e) {
+    var r = this.getBoundingClientRect();
+    var s = Math.max(r.width, r.height);
+    var el = document.createElement('span');
+    el.className = 'ripple';
+    el.style.cssText = 'width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+    this.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 600);
+  });
+</script>
+
 </body>
 </html>
