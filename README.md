@@ -1,3 +1,7 @@
+
+✨✨✨✨The explation video of  the project   website  video link ( https://drive.google.com/file/d/13VaZ-MfwJXPUUxrVWVO804yPyfULwKeX/view?usp=sharing )
+
+
 # VSK Institutions | AI-Powered EdTech Platform 🚀
 
 Welcome to **VSK Institutions**, a modern, full-stack learning platform designed for the futuristic learner. Seamlessly combining core academic tracking with advanced AI-powered tutoring and skill assessments.
