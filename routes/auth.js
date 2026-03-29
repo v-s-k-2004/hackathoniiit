@@ -15,7 +15,7 @@ router.post("/register", async (req, res) => {
         const { firstName, lastName, email, password, role, studentId, department } = req.body;
 
         const existing = await Student.findOne({ email: email.toLowerCase() });
-        if (existing && existing.isVerified) {
+        if (existing) {
             return res.render("register", { error: "Email already registered. Please login.", success: null });
         }
 
@@ -42,15 +42,16 @@ router.post("/register", async (req, res) => {
 router.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
+        const lowerEmail = email.toLowerCase();
 
-        const student = await Student.findOne({ email: email.toLowerCase() });
+        const student = await Student.findOne({ email: lowerEmail });
         if (!student) {
-            return res.render("login", { error: "No account found with this email.", success: null });
+            return res.render("login", { error: "No account found with this email. Please register.", success: null });
         }
 
         const valid = await student.comparePassword(password);
         if (!valid) {
-            return res.render("login", { error: "Incorrect password.", success: null });
+            return res.render("login", { error: "Incorrect password.", success: null, email: lowerEmail });
         }
 
         const token = jwt.sign(
@@ -63,7 +64,7 @@ router.post("/login", async (req, res) => {
         res.redirect("/home");
     } catch (err) {
         console.error("Login error:", err);
-        res.render("login", { error: "Login failed. Try again.", success: null });
+        res.render("login", { error: "Login failed. Please try again.", success: null });
     }
 });
 
