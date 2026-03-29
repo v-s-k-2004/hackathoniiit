@@ -21,6 +21,8 @@ app.set("views", path.join(__dirname, "views"));
 app.use("/", authRoutes);
 app.use("/ai", aiRoutes);
 
+
+
 // ─── Page Routes ──────────────────────────────────────────────────────────────
 app.get("/", (req, res) => res.redirect("/login"));
 
