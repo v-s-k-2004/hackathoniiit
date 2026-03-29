@@ -1,3 +1,4 @@
+require('node:dns').setServers(['8.8.8.8', '8.8.4.4']); // Applied first to avoid Atlas connection errors
 require("dotenv").config();
 const express   = require("express");
 const app       = express();
@@ -15,16 +16,6 @@ app.use(cookieparser());
 app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
-
-const mongoose = require('mongoose');
-
-// Add the DNS fix we discussed earlier if you are on a restricted network
-const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
-
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log("✅ Connected to MongoDB Atlas successfully!"))
-  .catch(err => console.error("❌ Connection error:", err));
 
 // ─── Auth Routes ───────────────────────────────────────────────────────────────
 app.use("/", authRoutes);
