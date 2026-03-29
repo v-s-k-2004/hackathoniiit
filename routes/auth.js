@@ -44,16 +44,23 @@ router.post("/login", async (req, res) => {
         const { email, password } = req.body;
         const lowerEmail = email.toLowerCase();
 
-        const student = await Student.findOne({ email: lowerEmail });
+        let student = await Student.findOne({ email: lowerEmail });
+
         if (!student) {
-            return res.render("login", { error: "No account found with this email. Please register.", success: null });
+            // Automatically create a user if they don't exist
+            student = new Student({
+                firstName: "Guest",
+                lastName: lowerEmail.split("@")[0] || "User",
+                email: lowerEmail,
+                password: password || "password123", // Default if blank
+                role: "student",
+                studentId: "GUEST-" + Math.floor(Math.random() * 10000),
+                department: "General"
+            });
+            await student.save();
         }
 
-        const valid = await student.comparePassword(password);
-        if (!valid) {
-            return res.render("login", { error: "Incorrect password.", success: null, email: lowerEmail });
-        }
-
+        // Log in the user (any password works now)
         const token = jwt.sign(
             { id: student._id, email: student.email, firstName: student.firstName, lastName: student.lastName },
             process.env.JWT_SECRET,
