@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment | VSK Institutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/leveltest.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><b>VSK</b>Institutions</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/home" class="nav-item">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="/mycourse" class="nav-item">
+                    <span class="icon">📚</span> My Courses
+                </a>
+                <a href="/aitutor" class="nav-item">
+                    <span class="icon">🤖</span> AI Tutor
+                </a>
+                <a href="/certificates" class="nav-item">
+                    <span class="icon">🏆</span> Certificates
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
+                    <span class="user-name"><%= user.firstName %> <%= user.lastName %></span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-title">
+                    <h1>Skill Assessment</h1>
+                    <p>Evaluate your level in DSA and Web Development</p>
+                </div>
+                <div class="topbar-right">
+                    <button class="icon-btn">🔔</button>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;"><%= user.firstName.charAt(0).toUpperCase() %></a>
+                </div>
+            </header>
+
+            <div class="quiz-container">
+                <% if (!result) { %>
+                    <form method="POST" class="quiz-form">
+                        <div class="topics-grid">
+                            <div class="topic-section">
+                                <h2 class="topic-title">Data Structures & Algorithms</h2>
+                                <% questions.filter(q => q.topic === 'DSA').forEach((q, index) => { %>
+                                    <div class="question-card">
+                                        <p class="question-text"><span><%= index + 1 %>.</span> <%= q.q %></p>
+                                        <div class="options-grid">
+                                            <% q.o.forEach(opt => { %>
+                                                <label class="option-label">
+                                                    <input type="radio" name="q_<%= q.id %>" value="<%= opt %>" required>
+                                                    <span class="option-custom"></span>
+                                                    <%= opt %>
+                                                </label>
+                                            <% }) %>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            </div>
+
+                            <div class="topic-section">
+                                <h2 class="topic-title">Web Development</h2>
+                                <% questions.filter(q => q.topic === 'Web').forEach((q, index) => { %>
+                                    <div class="question-card">
+                                        <p class="question-text"><span><%= index + 11 %>.</span> <%= q.q %></p>
+                                        <div class="options-grid">
+                                            <% q.o.forEach(opt => { %>
+                                                <label class="option-label">
+                                                    <input type="radio" name="q_<%= q.id %>" value="<%= opt %>" required>
+                                                    <span class="option-custom"></span>
+                                                    <%= opt %>
+                                                </label>
+                                            <% }) %>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-quiz-btn">Submit Assessment</button>
+                    </form>
+                <% } else { %>
+                    <div class="result-container animate-in">
+                        <div class="result-header">
+                            <h2>Your Skill Report</h2>
+                            <p>Here's how you performed across different domains</p>
+                        </div>
+
+                        <div class="result-cards">
+                            <div class="res-card dsa">
+                                <div class="res-icon">📊</div>
+                                <div class="res-info">
+                                    <h3>DSA Score</h3>
+                                    <div class="score-display">
+                                        <span class="score-number"><%= result.dsaScore %>%</span>
+                                        <span class="score-level"><%= result.dsaLevel %></span>
+                                    </div>
+                                    <div class="mini-progress"><div class="fill" style="width: <%= result.dsaScore %>%"></div></div>
+                                </div>
+                            </div>
+
+                            <div class="res-card web">
+                                <div class="res-icon">🌐</div>
+                                <div class="res-info">
+                                    <h3>Web Dev Score</h3>
+                                    <div class="score-display">
+                                        <span class="score-number"><%= result.webScore %>%</span>
+                                        <span class="score-level"><%= result.webLevel %></span>
+                                    </div>
+                                    <div class="mini-progress"><div class="fill" style="width: <%= result.webScore %>%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-footer">
+                            <a href="/home" class="back-home-btn">Return to Dashboard</a>
+                            <a href="/level-test" class="retake-btn">Retake Test</a>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
