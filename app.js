@@ -16,6 +16,16 @@ app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+const mongoose = require('mongoose');
+
+// Add the DNS fix we discussed earlier if you are on a restricted network
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log("✅ Connected to MongoDB Atlas successfully!"))
+  .catch(err => console.error("❌ Connection error:", err));
+
 // ─── Auth Routes ───────────────────────────────────────────────────────────────
 app.use("/", authRoutes);
 app.use("/ai", aiRoutes);
