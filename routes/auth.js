@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const jwt = require("jsonwebtoken");
 const Student = require("../models/student-model");
+const { isLoggedIn } = require("../util/auth-middleware");
 
 // ─── POST /send-otp (disabled - just return success) ──────────────────────────
 router.post("/send-otp", (req, res) => {
@@ -70,6 +71,33 @@ router.post("/login", async (req, res) => {
 router.get("/logout", (req, res) => {
     res.clearCookie("token");
     res.redirect("/login");
+});
+
+// ─── POST /change-password ───────────────────────────────────────────────────
+router.post("/change-password", isLoggedIn, async (req, res) => {
+    try {
+        const { currentPassword, newPassword, confirmPassword } = req.body;
+
+        if (newPassword !== confirmPassword) {
+            return res.redirect("/settings?error=Passwords do not match.");
+        }
+
+        const student = await Student.findById(req.user.id);
+        if (!student) return res.redirect("/login");
+
+        const isMatch = await student.comparePassword(currentPassword);
+        if (!isMatch) {
+            return res.redirect("/settings?error=Incorrect current password.");
+        }
+
+        student.password = newPassword;
+        await student.save();
+
+        res.redirect("/settings?success=Password updated successfully!");
+    } catch (err) {
+        console.error("Change password error:", err);
+        res.redirect("/settings?error=Internal server error.");
+    }
 });
 
 module.exports = router;

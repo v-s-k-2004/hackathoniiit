@@ -39,7 +39,7 @@
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
-                    <span class="user-name">Venkata Sai Kumar</span>
+                    <span class="user-name"><%= user.firstName %> <%= user.lastName %></span>
                 </div>
             </div>
         </aside>
@@ -58,23 +58,32 @@
                         <input type="text" placeholder="Search courses, topics...">
                     </div>
                     <button class="icon-btn">🔔</button>
-                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;">A</a>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;"><%= user.firstName.charAt(0).toUpperCase() %></a>
                 </div>
             </header>
 
             <div class="settings-container">
-                
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div style="background:#fee2e2;color:#dc2626;padding:12px 18px;border-radius:10px;margin-bottom:20px;font-size:14px;border:1px solid #fecaca;display:flex;align-items:center;gap:10px;">
+                        <span>⚠️</span> <%= error %>
+                    </div>
+                <% } %>
+                <% if (typeof success !== 'undefined' && success) { %>
+                    <div style="background:#dcfce7;color:#166534;padding:12px 18px;border-radius:10px;margin-bottom:20px;font-size:14px;border:1px solid #bbf7d0;display:flex;align-items:center;gap:10px;">
+                        <span>✅</span> <%= success %>
+                    </div>
+                <% } %>
                 <!-- Account Section -->
                 <div class="settings-section form-card">
                     <h2 class="section-title">Account</h2>
                     <div class="form-grid">
                         <div class="form-group">
                             <label class="form-label">Full Name *</label>
-                            <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" value="Venkata Sai Kumar">
+                            <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" value="<%= user.firstName %> <%= user.lastName %>">
                         </div>
                         <div class="form-group">
                             <label class="form-label">Email Address *</label>
-                            <input type="email" class="form-input" placeholder="student@vskinstitutions.edu" value="student@vskinstitutions.edu">
+                            <input type="email" class="form-input" placeholder="student@vskinstitutions.edu" value="<%= user.email %>">
                         </div>
                         <div class="form-group">
                             <label class="form-label">Timezone</label>
@@ -105,7 +114,7 @@
                 <!-- Verify My ID Section -->
                 <div class="settings-section plain-section">
                     <h2 class="section-title">Verify My ID</h2>
-                    <p class="description-text">Your name, <span class="font-semibold">Venkata Sai Kumar</span>, is verified. This is the name that will appear on your certificates.</p>
+                    <p class="description-text">Your name, <span class="font-semibold"><%= user.firstName %> <%= user.lastName %></span>, is verified. This is the name that will appear on your certificates.</p>
                     <a href="#" class="text-link">ID Verification support page</a>
                 </div>
 
@@ -114,21 +123,23 @@
                 <!-- Password Section -->
                 <div class="settings-section form-card">
                     <h2 class="section-title">Password</h2>
-                    <div class="form-col-small">
-                        <div class="form-group">
-                            <label class="form-label">Current Password</label>
-                            <input type="password" class="form-input" placeholder="Enter current password">
+                    <form action="/change-password" method="POST">
+                        <div class="form-col-small">
+                            <div class="form-group">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" name="currentPassword" class="form-input" placeholder="Enter current password" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">New Password</label>
+                                <input type="password" name="newPassword" class="form-input" placeholder="Enter new password" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Retype Password</label>
+                                <input type="password" name="confirmPassword" class="form-input" placeholder="Retype new password" required>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">New Password</label>
-                            <input type="password" class="form-input" placeholder="Enter new password">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Retype Password</label>
-                            <input type="password" class="form-input" placeholder="Retype new password">
-                        </div>
-                    </div>
-                    <button class="primary-btn mt-4">Change Password</button>
+                        <button type="submit" class="primary-btn mt-4">Change Password</button>
+                    </form>
                 </div>
 
                 <div class="divider"></div>

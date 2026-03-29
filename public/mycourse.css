@@ -152,6 +152,23 @@ button.btn-enroll-primary:hover {
     background: #1D4ED8;
 }
 
+/* Enrolled state */
+button.btn-enroll-primary.enrolled {
+    background: #16a34a;
+    cursor: pointer;
+    animation: enrollPop 0.35s ease;
+}
+
+button.btn-enroll-primary.enrolled:hover {
+    background: #15803d;
+}
+
+@keyframes enrollPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
 /* Responsive Grid adjustment */
 @media (max-width: 1100px) {
     .catalog-grid {

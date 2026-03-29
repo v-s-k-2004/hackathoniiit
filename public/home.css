@@ -230,7 +230,6 @@ body {
 }
 
 /* Generic Section Styles */
-.section { }
 .section-title {
     font-size: 1.25rem;
     font-weight: 700;
@@ -395,6 +394,22 @@ body {
     transition: background 0.2s;
 }
 .btn-enroll:hover { background: #BFDBFE; }
+
+.btn-enroll.enrolled {
+    background: #16a34a;
+    color: white;
+    animation: enrollPop 0.35s ease;
+}
+
+.btn-enroll.enrolled:hover {
+    background: #15803d;
+}
+
+@keyframes enrollPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
 
 /* Right Column - AI Tutor */
 .ai-widget {

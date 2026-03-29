@@ -31,7 +31,7 @@ app.get("/mycourse",    isLoggedIn, (req, res) => res.render("mycourse",    { us
 app.get("/aitutor",     isLoggedIn, (req, res) => res.render("aitutor",     { user: req.user }));
 app.get("/userprofile", isLoggedIn, (req, res) => res.render("userprofile", { user: req.user }));
 app.get("/certificates",isLoggedIn, (req, res) => res.render("certificates",{ user: req.user }));
-app.get("/settings",    isLoggedIn, (req, res) => res.render("settings",    { user: req.user }));
+app.get("/settings",    isLoggedIn, (req, res) => res.render("settings",    { user: req.user, error: req.query.error || null, success: req.query.success || null }));
 
 // ─── Start Server ─────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;

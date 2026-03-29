@@ -40,7 +40,7 @@
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
-                    <span class="user-name"<%= user.firstName %> <%= user.lastName %></span>
+                    <span class="user-name"><%= user.firstName %> <%= user.lastName %></span>
                 </div>
             </div>
         </aside>
@@ -59,7 +59,7 @@
                         <input type="text" placeholder="Search courses, topics...">
                     </div>
                     <button class="icon-btn">🔔</button>
-                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;">A</a>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;"><%= user.firstName.charAt(0).toUpperCase() %></a>
                 </div>
             </header>
 
@@ -82,7 +82,7 @@
                                 <p class="cat-rating">⭐ 4.8 (2,341)</p>
                             </div>
                             <div class="cat-footer right-align">
-                                 <button class="btn-enroll-primary">Enroll Now</button>
+                                 <button class="btn-enroll-primary" data-course="machine-learning-az" data-link="https://www.youtube.com/watch?v=bPrmA1SEN2k&list=PLZoTAELRMXVPBTrWtJkn3wWQxZkmTXGwe" onclick="handleEnroll(this)">Enroll Now</button>
                             </div>
                         </div>
                     </div>
@@ -100,7 +100,7 @@
                                 <p class="cat-rating">⭐ 4.9 (5,120)</p>
                             </div>
                             <div class="cat-footer right-align">
-                                <button class="btn-enroll-primary">Enroll Now</button>
+                                <button class="btn-enroll-primary" data-course="react-nodejs-fullstack" data-link="https://www.youtube.com/watch?v=Vi9bxu-M-ag&list=PLDzeHZWIZsTo0wSBcg4-NMIbC0L8evLrD" onclick="handleEnroll(this)">Enroll Now</button>
                             </div>
                         </div>
                     </div>
@@ -118,7 +118,7 @@
                                 <p class="cat-rating">⭐ 4.7 (3,890)</p>
                             </div>
                             <div class="cat-footer right-align">
-                                 <button class="btn-enroll-primary">Enroll Now</button>
+                                 <button class="btn-enroll-primary" data-course="data-structures" data-link="https://www.youtube.com/watch?v=0bHoB32fuj0&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz" onclick="handleEnroll(this)">Enroll Now</button>
                             </div>
                         </div>
                     </div>
@@ -136,7 +136,7 @@
                                 <p class="cat-rating">⭐ 4.6 (1,234)</p>
                             </div>
                             <div class="cat-footer right-align">
-                                 <button class="btn-enroll-primary">Enroll Now</button>
+                                 <button class="btn-enroll-primary" data-course="statistics-for-ml" data-link="https://www.youtube.com/watch?v=zRUliXuwJCQ&list=PLZoTAELRMXVMhVyr3Ri9IQ-t5QPBtxzJO" onclick="handleEnroll(this)">Enroll Now</button>
                             </div>
                         </div>
                     </div>
@@ -154,7 +154,7 @@
                                 <p class="cat-rating">⭐ 4.8 (8,901)</p>
                             </div>
                             <div class="cat-footer right-align">
-                                <button class="btn-enroll-primary">Enroll Now</button>
+                                <button class="btn-enroll-primary" data-course="python-programming" data-link="https://www.youtube.com/watch?v=QXeEoD0pB3E&list=PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3" onclick="handleEnroll(this)">Enroll Now</button>
                             </div>
                         </div>
                     </div>
@@ -172,7 +172,7 @@
                                 <p class="cat-rating">⭐ 4.7 (2,567)</p>
                             </div>
                             <div class="cat-footer right-align">
-                                <button class="btn-enroll-primary">Enroll Now</button>
+                                <button class="btn-enroll-primary" data-course="ui-ux-design" data-link="https://www.youtube.com/watch?v=O5IXf8qB9U4&list=PLdvOfoe7PXT0ouChAnR1nHlT8BJIo5hP_" onclick="handleEnroll(this)">Enroll Now</button>
                             </div>
                         </div>
                     </div>
@@ -181,5 +181,38 @@
             </div>
         </main>
     </div>
+
+    <script>
+        const userEmail = '<%= user.email %>';
+        // Restore enrolled state from localStorage on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.btn-enroll-primary').forEach(btn => {
+                const courseId = btn.getAttribute('data-course');
+                const storageKey = `enrolled-${userEmail}-${courseId}`;
+                if (localStorage.getItem(storageKey) === 'true') {
+                    markEnrolled(btn);
+                }
+            });
+        });
+
+        function handleEnroll(btn) {
+            const courseId = btn.getAttribute('data-course');
+            const storageKey = `enrolled-${userEmail}-${courseId}`;
+            if (btn.classList.contains('enrolled')) {
+                // Already enrolled — open the course-specific link
+                const link = btn.getAttribute('data-link');
+                if (link) window.open(link, '_blank');
+            } else {
+                // First click — enroll
+                markEnrolled(btn);
+                localStorage.setItem(storageKey, 'true');
+            }
+        }
+
+        function markEnrolled(btn) {
+            btn.classList.add('enrolled');
+            btn.textContent = 'Enrolled ✓';
+        }
+    </script>
 </body>
 </html>

@@ -39,7 +39,7 @@
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <div class="avatar-small"><%= user.firstName.charAt(0).toUpperCase() %></div>
-                    <span class="user-name">Alex Morgan</span>
+                    <span class="user-name"><%= user.firstName %> <%= user.lastName %></span>
                 </div>
             </div>
         </aside>
@@ -58,7 +58,7 @@
                         <input type="text" placeholder="Search courses, topics...">
                     </div>
                     <button class="icon-btn">🔔</button>
-                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;">A</a>
+                    <a href="/userprofile" class="avatar-nav" style="text-decoration:none;"><%= user.firstName.charAt(0).toUpperCase() %></a>
                 </div>
             </header>
 

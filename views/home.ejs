@@ -45,7 +45,7 @@
 
             <div class="dashboard-grid">
                 <div class="stats-row">
-                    <div class="stat-card"><p class="stat-label blue-text">Courses Enrolled</p><h2 class="stat-value">8</h2><p class="stat-desc">3 in progress</p></div>
+                    <div class="stat-card"><p class="stat-label blue-text">Courses Enrolled</p><h2 class="stat-value" id="enrolledCount">0</h2><p class="stat-desc">3 in progress</p></div>
                     <div class="stat-card"><p class="stat-label green-text">Hours Learned</p><h2 class="stat-value">124h</h2><p class="stat-desc">This month: 18h</p></div>
                     <div class="stat-card"><p class="stat-label yellow-text">Quiz Score Avg</p><h2 class="stat-value">86%</h2><p class="stat-desc">↑ 4% from last week</p></div>
                     <div class="stat-card"><p class="stat-label purple-text">Certificates</p><h2 class="stat-value">3</h2><p class="stat-desc">1 almost done</p></div>
@@ -103,9 +103,9 @@
                             <section class="section rec-section">
                                 <h3 class="section-title">AI Recommendations</h3>
                                 <div class="rec-card">
-                                    <div class="rec-item"><div class="rec-icon">🐍</div><div class="rec-info"><h4>Python for Data Science</h4><p>Matches your ML interest</p></div><button class="btn-enroll">Enroll</button></div>
-                                    <div class="rec-item"><div class="rec-icon">🎨</div><div class="rec-info"><h4>UI/UX Fundamentals</h4><p>Based on Web Dev progress</p></div><button class="btn-enroll">Enroll</button></div>
-                                    <div class="rec-item"><div class="rec-icon">📊</div><div class="rec-info"><h4>Statistics 101</h4><p>Prerequisite for ML</p></div><button class="btn-enroll">Enroll</button></div>
+                                    <div class="rec-item"><div class="rec-icon">🐍</div><div class="rec-info"><h4>Python for Data Science</h4><p>Matches your ML interest</p></div><button class="btn-enroll" id="enroll-python">Enroll</button></div>
+                                    <div class="rec-item"><div class="rec-icon">🎨</div><div class="rec-info"><h4>UI/UX Fundamentals</h4><p>Based on Web Dev progress</p></div><button class="btn-enroll" id="enroll-uiux">Enroll</button></div>
+                                    <div class="rec-item"><div class="rec-icon">📊</div><div class="rec-info"><h4>Statistics 101</h4><p>Prerequisite for ML</p></div><button class="btn-enroll" id="enroll-stats">Enroll</button></div>
                                 </div>
                             </section>
                         </div>
@@ -129,6 +129,7 @@
     </div>
 
     <script>
+        const userEmail = '<%= user.email %>';
         let dashHistory = [];
         async function sendDashMessage() {
             const input = document.getElementById('dashChatInput');
@@ -156,6 +157,55 @@
             body.scrollTop = body.scrollHeight;
         }
         document.getElementById('dashChatInput').addEventListener('keypress', e => { if(e.key==='Enter') sendDashMessage(); });
+        
+        // Sync enrollment count from localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            const updateCount = () => {
+                let count = 0;
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    // Filter by user email prefix
+                    if (key.startsWith(`enrolled-${userEmail}-`) && localStorage.getItem(key) === 'true') {
+                        count++;
+                    }
+                }
+                const countEl = document.getElementById('enrolledCount');
+                if (countEl) countEl.textContent = count;
+                
+                const descEl = document.querySelector('.stat-card:nth-child(1) .stat-desc');
+                if (descEl) descEl.textContent = `${count} in progress`;
+            };
+
+            updateCount();
+
+            // Course Enrollment Logic
+            const courses = [
+                { id: 'python', url: 'https://www.youtube.com/watch?v=HrRA67O-QXI' },
+                { id: 'uiux', url: 'https://www.youtube.com/watch?v=ODpB9-MCa5s' },
+                { id: 'stats', url: 'https://www.youtube.com/watch?v=zRUliXuwJCQ&list=PLZoTAELRMXVMhVyr3Ri9IQ-t5QPBtxzJO' }
+            ];
+
+            courses.forEach(course => {
+                const btn = document.getElementById('enroll-' + course.id);
+                if (!btn) return;
+                
+                const storageKey = `enrolled-${userEmail}-${course.id}`;
+                
+                if (localStorage.getItem(storageKey) === 'true') {
+                    btn.textContent = 'Enrolled';
+                    btn.classList.add('enrolled');
+                    btn.onclick = () => window.location.href = course.url;
+                } else {
+                    btn.onclick = () => {
+                        localStorage.setItem(storageKey, 'true');
+                        btn.textContent = 'Enrolled';
+                        btn.classList.add('enrolled');
+                        updateCount();
+                        window.location.href = course.url;
+                    };
+                }
+            });
+        });
     </script>
 </body>
 </html>
